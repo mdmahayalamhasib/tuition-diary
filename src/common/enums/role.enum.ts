@@ -9,6 +9,8 @@ export enum Role {
   THESIS_MEMBER = "ROLE_THESIS_MEMBER",
   THESIS_SUPERVISOR = "ROLE_USER",
   OPERATOR = "OPERATOR",
+  TUTOR = "ROLE_TUTOR",
+  GUARDIAN = "ROLE_GUARDIAN",
 }
 
 // Role hierarchy key:value pairs
@@ -22,5 +24,7 @@ export const RoleHierarchy: { [key in Role]: number } = {
   [Role.THESIS_MEMBER]: 2,
   [Role.OPERATOR]: 2,
   [Role.USER]: 1,
+  [Role.TUTOR]: 1,
+  [Role.GUARDIAN]: 1,
 //   [Role.THESIS_SUPERVISOR]: 1,
 };
