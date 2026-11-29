@@ -5,6 +5,7 @@ import { AppController } from "@/src/app.controller";
 import { AppService } from "@/src/app.service";
 import global_config from "@/config/global_config";
 import { BullModule } from "@nestjs/bull";
+import { AuthModule } from "./modules/auth/auth.module";
 
 @Module({
   imports: [
