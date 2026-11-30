@@ -15,6 +15,6 @@ export class AuthController {
   @Post("login")
   @HttpCode(200)
   login(@Body(new ValidationPipe({ whitelist: true })) body: LoginDto) {
-    return this.authService.validateUser(body.email, body.password);
+    return this.authService.login(body.email, body.password);
   }
 }
