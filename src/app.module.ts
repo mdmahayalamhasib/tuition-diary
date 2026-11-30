@@ -10,6 +10,7 @@ import { AuthModule } from "./modules/auth/auth.module";
 @Module({
   imports: [
     PostgresDatabaseProviderModule,
+    AuthModule,
 
     ConfigModule.forRoot({
       isGlobal: true,
