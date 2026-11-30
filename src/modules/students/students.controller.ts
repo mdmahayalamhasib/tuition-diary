@@ -1,6 +1,7 @@
 import {
   Body,
   Controller,
+  Get,
   Post,
   Req,
   UseGuards,
@@ -23,5 +24,10 @@ export class StudentsController {
     @Req() request: { user: Pick<User, 'id' | 'role'> },
   ) {
     return this.studentsService.create(dto, request.user);
+  }
+
+  @Get()
+  findMine(@Req() request: { user: Pick<User, 'id' | 'role'> }) {
+    return this.studentsService.findMine(request.user);
   }
 }

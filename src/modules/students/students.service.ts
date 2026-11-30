@@ -49,4 +49,27 @@ export class StudentsService {
       guardianId: guardian.id,
     };
   }
+
+  findMine(currentUser: Pick<User, 'id' | 'role'>) {
+    const { id, role } = currentUser;
+
+    if (role !== 'ROLE_TUTOR' && role !== 'ROLE_GUARDIAN') {
+      throw new ForbiddenException('Only tutors and guardians can view students');
+    }
+
+    const where =
+      role === 'ROLE_TUTOR'
+        ? { tutor: { id } }
+        : { guardian: { id } };
+
+    return this.students.find({
+      where,
+      select: {
+        id: true,
+        name: true,
+        classLevel: true,
+      },
+      order: { id: 'ASC' },
+    });
+  }
 }
