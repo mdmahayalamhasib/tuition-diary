@@ -7,12 +7,14 @@ import global_config from "@/config/global_config";
 import { BullModule } from "@nestjs/bull";
 import { AuthModule } from "./modules/auth/auth.module";
 import { StudentsModule } from './modules/students/students.module';
+import { ClassLogsModule } from './modules/class-logs/class-logs.module';
 
 @Module({
   imports: [
     PostgresDatabaseProviderModule,
     AuthModule,
     StudentsModule,
+    ClassLogsModule,
 
     ConfigModule.forRoot({
       isGlobal: true,
