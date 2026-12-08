@@ -1,6 +1,7 @@
 import {
   Body,
   Controller,
+  Get,
   Param,
   ParseIntPipe,
   Post,
@@ -36,5 +37,13 @@ export class FeesController {
     @Req() request: { user: Pick<User, 'id' | 'role'> },
   ) {
     return this.feesService.recordPayment(feeId, dto, request.user);
+  }
+
+  @Get(':feeId')
+  getSummary(
+    @Param('feeId', ParseIntPipe) feeId: number,
+    @Req() request: { user: Pick<User, 'id' | 'role'> },
+  ) {
+    return this.feesService.getSummary(feeId, request.user);
   }
 }

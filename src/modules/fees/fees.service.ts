@@ -133,4 +133,41 @@ export class FeesService {
       };
     });
   }
+
+  async getSummary(feeId: number, currentUser: Pick<User, 'id' | 'role'>) {
+    const { id, role } = currentUser;
+
+      if (role !== 'ROLE_TUTOR' && role !== 'ROLE_GUARDIAN') {
+        throw new ForbiddenException('Only tutors and guardians can view fees');
+      }
+
+      const studentFilter =
+        role === 'ROLE_TUTOR' ? { tutor: { id } } : { guardian: { id } };
+
+      const fee = await this.monthlyFees.findOneBy({
+        id: feeId,
+        student: studentFilter,
+      });
+
+      if (!fee) {
+        throw new NotFoundException('Monthly fee not found');
+      }
+
+      const totals = await this.monthlyFees.manager
+        .getRepository(Payment)
+        .createQueryBuilder('payment')
+        .select('COALESCE(SUM(payment.amount_paisa), 0)', 'paid')
+        .where('payment.monthly_fee_id = :feeId', { feeId })
+        .getRawOne<{ paid: string }>();
+
+      const paidPaisa = Number(totals?.paid ?? 0);
+
+      return {
+        feeId: fee.id,
+        billingMonth: fee.billingMonth.slice(0, 7),
+        amountPaisa: fee.amountPaisa,
+        paidPaisa,
+        duePaisa: fee.amountPaisa - paidPaisa,
+      };
+    }
 }
