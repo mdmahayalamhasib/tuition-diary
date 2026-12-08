@@ -201,4 +201,35 @@ export class FeesService {
         order: { paidOn: 'DESC', id: 'DESC' },
       });
     }
+
+    async findMine(currentUser: Pick<User, 'id' | 'role'>) {
+      const { id, role } = currentUser;
+
+      if (role !== 'ROLE_TUTOR' && role !== 'ROLE_GUARDIAN') {
+        throw new ForbiddenException('Only tutors and guardians can view fees');
+      }
+
+      const studentFilter =
+        role === 'ROLE_TUTOR' ? { tutor: { id } } : { guardian: { id } };
+
+      const fees = await this.monthlyFees.find({
+        where: { student: studentFilter },
+        relations: { student: true },
+        select: {
+          id: true,
+          billingMonth: true,
+          amountPaisa: true,
+          student: { id: true, name: true },
+        },
+        order: { billingMonth: 'DESC', id: 'DESC' },
+      });
+
+      return fees.map((fee) => ({
+        feeId: fee.id,
+        studentId: fee.student.id,
+        studentName: fee.student.name,
+        billingMonth: fee.billingMonth.slice(0, 7),
+        amountPaisa: fee.amountPaisa,
+      }));
+  }
 }
