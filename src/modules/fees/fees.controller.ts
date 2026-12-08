@@ -54,4 +54,9 @@ export class FeesController {
   ) {
     return this.feesService.getPaymentHistory(feeId, request.user);
   }
+
+  @Get()
+  findMine(@Req() request: { user: Pick<User, 'id' | 'role'> }) {
+    return this.feesService.findMine(request.user);
+  }
 }
