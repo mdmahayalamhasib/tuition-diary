@@ -8,11 +8,13 @@ import { BullModule } from "@nestjs/bull";
 import { AuthModule } from "./modules/auth/auth.module";
 import { StudentsModule } from './modules/students/students.module';
 import { ClassLogsModule } from './modules/class-logs/class-logs.module';
+import { WeakTopicsModule } from './modules/weak-topics/weak-topics.module';
 
 @Module({
   imports: [
     PostgresDatabaseProviderModule,
     AuthModule,
+    WeakTopicsModule,
     StudentsModule,
     ClassLogsModule,
 
