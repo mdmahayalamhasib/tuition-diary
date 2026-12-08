@@ -170,4 +170,35 @@ export class FeesService {
         duePaisa: fee.amountPaisa - paidPaisa,
       };
     }
+
+    async getPaymentHistory(
+      feeId: number,
+      currentUser: Pick<User, 'id' | 'role'>,
+    ) {
+      const { id, role } = currentUser;
+
+      if (role !== 'ROLE_TUTOR' && role !== 'ROLE_GUARDIAN') {
+        throw new ForbiddenException(
+          'Only tutors and guardians can view payment history',
+        );
+      }
+
+      const studentFilter =
+        role === 'ROLE_TUTOR' ? { tutor: { id } } : { guardian: { id } };
+
+      const fee = await this.monthlyFees.findOne({
+        select: { id: true },
+        where: { id: feeId, student: studentFilter },
+      });
+
+      if (!fee) {
+        throw new NotFoundException('Monthly fee not found');
+      }
+
+      return this.monthlyFees.manager.getRepository(Payment).find({
+        select: { id: true, amountPaisa: true, paidOn: true },
+        where: { monthlyFee: { id: fee.id } },
+        order: { paidOn: 'DESC', id: 'DESC' },
+      });
+    }
 }

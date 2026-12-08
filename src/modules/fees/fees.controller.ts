@@ -46,4 +46,12 @@ export class FeesController {
   ) {
     return this.feesService.getSummary(feeId, request.user);
   }
+
+  @Get(':feeId/payments')
+  getPaymentHistory(
+    @Param('feeId', ParseIntPipe) feeId: number,
+    @Req() request: { user: Pick<User, 'id' | 'role'> },
+  ) {
+    return this.feesService.getPaymentHistory(feeId, request.user);
+  }
 }
