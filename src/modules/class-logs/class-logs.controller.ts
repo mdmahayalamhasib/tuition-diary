@@ -1,7 +1,11 @@
 import {
   Body,
   Controller,
+  Get,
+  Param,
+  ParseIntPipe,
   Post,
+  Query,
   Req,
   UseGuards,
   ValidationPipe,
@@ -23,5 +27,19 @@ export class ClassLogsController {
     @Req() request: { user: Pick<User, 'id' | 'role'> },
   ) {
     return this.classLogsService.create(dto, request.user);
+  }
+
+  @Get()
+  findMine(@Req() request: { user: Pick<User, 'id' | 'role'> }) {
+    return this.classLogsService.findMine(request.user);
+  }
+
+  @Get('students/:studentId/count')
+  countForMonth(
+    @Param('studentId', ParseIntPipe) studentId: number,
+    @Query('month') month: string,
+    @Req() request: { user: Pick<User, 'id' | 'role'> },
+  ) {
+    return this.classLogsService.countForMonth(studentId, month, request.user);
   }
 }
